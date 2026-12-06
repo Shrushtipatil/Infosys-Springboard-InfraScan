@@ -10,7 +10,7 @@ import {
   assessSeverityFromMm,
   calculateMaintenancePriority,
 } from '../types';
-import { SAMPLE_IMAGES } from '../data/seedData';
+import { SAMPLE_IMAGES } from '../data/seedData.ts';
 
 export type PreprocessingMode =
   | 'original'
