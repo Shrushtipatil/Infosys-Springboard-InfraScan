@@ -1,167 +1,186 @@
-# InfraScan – AI-Powered Infrastructure Damage Assessment
+# InfraScan – AI-Powered Crack & Damage Assessment for Civil Infrastructure
 
-InfraScan is an AI-powered infrastructure inspection and damage assessment platform designed to identify, analyse, and monitor structural defects in civil infrastructure.
+## Overview
 
-The platform aims to simplify traditional infrastructure inspection by combining image-based damage detection, severity assessment, asset management, geographical visualisation, and report generation in a single interface.
+InfraScan is an AI-powered infrastructure inspection and damage assessment platform designed to support the identification, analysis, monitoring, and reporting of structural defects.
 
-## 🌐 Project Overview
+The platform aims to make infrastructure inspection more systematic by combining image-based damage analysis, defect classification, severity assessment, geospatial visualisation, and inspection reporting.
 
-Infrastructure such as bridges, roads, tunnels, and concrete structures requires regular inspection to ensure safety and prevent structural deterioration.
+It focuses on helping infrastructure managers, inspectors, civil engineers, and maintenance teams monitor infrastructure conditions and make informed maintenance decisions.
 
-Traditional inspection methods can be time-consuming and heavily dependent on manual assessment. InfraScan aims to make this process more organised and data-driven by providing a centralised platform for infrastructure inspection and damage analysis.
+## Key Features
 
-## ✨ Key Features
+- **Role-Based Access:** Separate access for administrators, infrastructure managers, inspectors, civil engineers, and maintenance engineers.
+- **Asset Management:** Register and manage infrastructure assets.
+- **Inspection Management:** Organise inspections, assign inspectors, and track inspection status.
+- **Image Upload and Validation:** Upload infrastructure images for damage assessment.
+- **AI-Based Damage Analysis:** Support defect identification, classification, localisation, and analysis.
+- **Damage Severity Assessment:** Categorise identified damage according to severity.
+- **Geospatial Damage Mapping:** Visualise infrastructure assets and reported defects geographically.
+- **Inspection Reports:** Generate and review inspection reports.
+- **Historical Monitoring:** Support comparisons between inspections to monitor changes over time.
 
-- **Role-Based Access:** Different access levels for administrators, infrastructure managers, inspectors, civil engineers, and maintenance engineers.
-- **Dashboard:** Displays an overview of infrastructure assets, inspections, detected defects, and critical damage cases.
-- **Asset Management:** Manage infrastructure assets and maintain their inspection records.
-- **Inspection Management:** Schedule inspections, assign inspectors, and track inspection activities.
-- **AI Damage Analysis:** Analyse infrastructure images to identify visible structural defects.
-- **Defect Classification:** Identify different categories of infrastructure damage.
-- **Severity Assessment:** Categorise defects based on their assessed severity.
-- **Geospatial Damage Mapping:** Visualise inspected assets and their damage locations geographically.
-- **Report Generation:** Access inspection summaries, defect information, and assessment reports.
-
-## 👥 User Roles
-
-InfraScan supports five user roles:
+## User Roles
 
 | Role | Responsibilities |
 |---|---|
-| Administrator | User management, system monitoring, and overall platform access |
-| Infrastructure Manager | Asset management, inspection scheduling, and report review |
-| Infrastructure Inspector | Image collection, uploading inspection data, and field observations |
-| Civil Engineer | Defect analysis, severity assessment, and inspection approval |
-| Maintenance Engineer | Maintenance planning and repair status updates |
+| Administrator | Manage users, access, system activities, and audit logs. |
+| Infrastructure Manager | Register assets, assign inspections, and review reports. |
+| Infrastructure Inspector | Conduct inspections, upload images, and submit field observations. |
+| Civil Engineer | Review defect analysis, assess severity, and approve reports. |
+| Maintenance Engineer | Track repair activities and update maintenance work orders. |
 
-## 🔍 Defect Categories
+## Infrastructure Categories
 
-The platform focuses on identifying the following infrastructure defects:
+InfraScan is designed to support inspections across the following infrastructure categories:
 
-- Longitudinal Cracks
-- Transverse Cracks
-- Concrete Spalling
-- Map / Alligator Cracking
+1. Reinforced concrete bridges
+2. Transportation pavements
+3. Vertical concrete structures
+4. Tunnels and underground conduits
+5. Hydraulic infrastructure
+
+## Defect Categories
+
+The platform considers the following types of infrastructure damage:
+
+- Longitudinal cracks
+- Transverse cracks
+- Concrete spalling
+- Map/alligator cracks
 - Potholes
-- Corrosion and Efflorescence
+- Corrosion and efflorescence
 
-## ⚙️ Inspection Workflow
+## Datasets Used
 
-The general inspection workflow consists of:
+The following datasets have been used as part of the InfraScan project:
 
-1. **Asset Registration:** Add infrastructure assets and their relevant details.
-2. **Image Acquisition:** Capture or upload images of the infrastructure.
-3. **Image Preprocessing:** Prepare images for analysis through quality checks and image enhancement.
-4. **Defect Detection:** Identify visible damage using computer vision and AI-based techniques.
-5. **Damage Assessment:** Analyse defect characteristics and estimate severity.
-6. **Geospatial Visualisation:** Associate inspection findings with infrastructure locations.
-7. **Report Generation:** Generate inspection summaries to support maintenance decisions.
+| Dataset | Application | Source |
+|---|---|---|
+| SDNET2018 | Concrete crack and non-crack image data | [SDNET2018](https://digitalcommons.usu.edu/all_datasets/48/) |
+| RDD2022 | Road damage detection and classification | [Road Damage Detector – RDD2022](https://github.com/sekilab/RoadDamageDetector) |
+| CRACK500 | Pavement crack image data for crack analysis | [CRACK500](https://data.mendeley.com/datasets/wddt4gbttd) |
 
-## 🏗️ Infrastructure Categories
+**Additional datasets referenced for research:**
 
-InfraScan is designed to support multiple infrastructure asset categories:
+- [METU / Özgenel Dataset](https://data.mendeley.com/datasets/5y9wdsg2zt/2)
+- [CrackForest Dataset](https://github.com/cuilimeng/CrackForest)
 
-- Reinforced Concrete Bridges
-- Transportation Pavements
-- Vertical Concrete Structures
-- Tunnels and Underground Conduits
-- Hydraulic Infrastructure
+These additional datasets are included as references for the project's research and development context; they are not identified as datasets used in the current implementation.
 
-## 🧠 AI and Computer Vision
+## AI and Computer Vision Approach
 
-The project's technical approach includes computer vision and deep learning techniques for infrastructure damage assessment.
+The project explores computer vision techniques for infrastructure damage assessment, including:
 
-The proposed model and processing techniques include:
-
-| Technology | Purpose |
+| Model / Technique | Intended Application |
 |---|---|
-| YOLO | Object detection and defect localisation |
-| U-Net | Image segmentation |
 | ResNet-18 | Image classification |
-| EfficientNet-B3 | Deep learning model comparison |
-| Vision Transformer (ViT) | Image classification and feature analysis |
-| Grad-CAM | Visual explainability |
-| OpenCV | Image preprocessing and enhancement |
+| YOLOv8 / YOLOv11 | Defect detection and localisation |
+| U-Net | Image segmentation |
+| EfficientNet-B3 | Image classification comparison |
+| Vision Transformer (ViT-B/16) | Image classification comparison |
+| Grad-CAM | Model explainability |
+| OpenCV | Image preprocessing and image analysis |
 
-*Note: The availability of individual model outputs depends on the trained model weights and their integration into the application.*
+The AI workflow is structured around three key questions:
 
-## 🛠️ Technology Stack
+1. **Is damage present?** – Identify whether an image contains visible infrastructure damage.
+2. **Where is the damage?** – Localise the defect within the image.
+3. **What does the damage look like?** – Analyse the shape and extent of the defect.
 
-The project architecture uses the following technologies and tools:
+The models and techniques listed describe the project's AI approach. Their inclusion does not imply that every model has been trained, integrated, or validated in the current implementation.
 
-- **Frontend:** React, React Native, Tailwind CSS
-- **Backend:** Python, FastAPI, Pydantic
-- **AI / Machine Learning:** PyTorch, YOLO, U-Net
-- **Image Processing:** OpenCV
-- **Database:** PostgreSQL, PostGIS
-- **Task Processing:** Celery, Redis
-- **Visualisation:** Chart.js, Leaflet
-- **Deployment:** Docker and cloud infrastructure
+## Inspection Workflow
 
-*The technologies listed describe the project's proposed technical architecture. Actual implementation may vary depending on the deployed application.*
+1. **User Login:** Users access the platform according to their assigned roles.
+2. **Asset Registration:** Infrastructure assets are added to the system.
+3. **Inspection Assignment:** Managers assign inspections to field inspectors.
+4. **Image Upload:** Inspectors upload photographs and relevant inspection observations.
+5. **Image Validation:** Images undergo quality checks before analysis.
+6. **Damage Analysis:** The system processes the images for defect identification and assessment.
+7. **Severity Assessment:** Identified damage is categorised according to severity.
+8. **Mapping and Reporting:** Results are organised for visualisation and report generation.
+9. **Maintenance Follow-up:** Relevant teams review findings and track maintenance activities.
 
-## 📊 Expected Outcomes
+## Technology Stack
 
-InfraScan aims to:
+The project uses a web-based architecture.
 
-- Reduce the effort involved in manual infrastructure inspections.
-- Improve the organisation of infrastructure inspection records.
-- Support systematic identification and classification of defects.
-- Provide structured damage severity assessments.
-- Enable geographical monitoring of infrastructure conditions.
-- Support data-driven maintenance and repair decisions.
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript |
+| Backend | Express.js |
+| AI / Image Processing | Computer vision and image-processing approach |
+| Data Visualisation | Dashboard charts and geospatial visualisation |
 
-## 🚀 Getting Started
+The technology stack reflects the current application implementation. Additional technologies and infrastructure discussed in the proposed architecture represent potential extensions and should not be interpreted as already deployed components.
 
-### Access the Website
+## Expected Outcomes
 
-Visit the InfraScan web application:
+- More organised infrastructure inspection workflows.
+- Image-based identification and documentation of visible defects.
+- Structured defect classification and severity assessment.
+- Improved visual monitoring of infrastructure assets.
+- Centralised inspection information and reporting.
+- Better support for maintenance planning and engineering review.
 
-**[Open InfraScan](https://infosys-springboard-infrascan.ai.studio/)**
+## Getting Started
 
-### Run Locally
+### Prerequisites
 
-To run the project locally, clone the repository:
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
 
 ```bash
 git clone <YOUR_REPOSITORY_URL>
+```
+
+Navigate to the project directory:
+
+```bash
 cd <YOUR_PROJECT_FOLDER>
 ```
 
-Install the dependencies according to the project's package configuration and start the application using the appropriate development command.
-
-For example, for a Node.js-based frontend:
+Install the dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-*The exact setup commands depend on the repository's actual framework and configuration.*
+The exact commands may vary depending on the repository's configured scripts.
 
-## 🔮 Future Scope
+## Future Scope
 
 Potential future enhancements include:
 
-- Integration of fully trained and optimised AI models.
-- Real-time infrastructure inspection using UAVs and robotic systems.
-- Improved defect tracking through historical inspection comparisons.
+- Integration and validation of trained AI model checkpoints.
+- Improved defect segmentation and measurement.
+- Calibrated physical crack measurements.
+- Advanced historical defect comparison.
+- Integration with spatial databases.
 - Automated maintenance recommendations.
-- Integration with GIS platforms for advanced spatial analysis.
-- Mobile-based field inspection and image collection.
+- Cloud deployment and scalability improvements.
+- Expanded infrastructure datasets and model evaluation.
 
-## 🎯 Project Information
+## Project Information
 
 **Project Name:** InfraScan – AI-Powered Crack & Damage Assessment for Civil Infrastructure
 
-**Project Type:** AI / Machine Learning / Computer Vision / Infrastructure Technology
+**Project Domain:** Artificial Intelligence, Computer Vision, Infrastructure Monitoring
 
-**Programme:** Infosys Springboard
-
-## 📄 License
-
-This project is developed for academic and educational purposes. Add an appropriate open-source license if you intend to distribute the source code publicly.
+**Project Context:** Infosys Springboard Virtual Internship 7.0 - Batch 4
 
 ---
 
-**InfraScan – Making Infrastructure Inspection Smarter, More Efficient, and Data-Driven.**
+*InfraScan aims to bring AI-assisted visual inspection and structured infrastructure damage assessment into a unified platform.*
